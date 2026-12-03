@@ -1,17 +1,35 @@
 package com.gildedrose;
 
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class GildedRoseTest {
 
-    @Test
-    void foo() {
-        Item[] items = new Item[] { new Item("foo", 0, 0) };
+    @ParameterizedTest(name = "{0}: sellIn {1} -> {3}, quality {2} -> {4}")
+    @CsvSource({
+            "'foo', 10, 20, 9, 19",
+            "'foo', 0, 10, -1, 8",
+            "'foo', 0, 0, -1, 0",
+            "'Aged Brie', 2, 0, 1, 1",
+            "'Backstage passes to a TAFKAL80ETC concert', 10, 20, 9, 22",
+            "'Backstage passes to a TAFKAL80ETC concert', 0, 20, -1, 0",
+            "'Sulfuras, Hand of Ragnaros', 0, 80, 0, 80"
+    })
+    void updateQualityMatchesCurrentBehavior(
+            String name,
+            int initialSellIn,
+            int initialQuality,
+            int expectedSellIn,
+            int expectedQuality) {
+        Item[] items = { new Item(name, initialSellIn, initialQuality) };
         GildedRose app = new GildedRose(items);
-        app.updateQuality();
-        assertEquals("fixme", app.items[0].name);
-    }
 
+        app.updateQuality();
+
+        assertEquals(expectedSellIn, items[0].sellIn, "sellIn");
+        assertEquals(expectedQuality, items[0].quality, "quality");
+        assertEquals(name, items[0].name, "name should remain unchanged");
+    }
 }
