@@ -25,15 +25,19 @@ abstract class BaseItemUpdater implements ItemUpdater {
         return true;
     }
 
-    protected final void increaseQuality(Item item) {
-        if (item.quality < MAX_QUALITY) {
-            item.quality++;
-        }
+    protected final void decreaseQuality(Item item) {
+        decreaseQuality(item, 1);
     }
 
-    protected final void decreaseQuality(Item item) {
-        if (item.quality > 0) {
-            item.quality--;
-        }
+    protected final void decreaseQuality(Item item, int amount) {
+        item.quality = Math.max(0, item.quality - amount);
+    }
+
+    protected final void increaseQuality(Item item, int amount) {
+        item.quality = Math.min(MAX_QUALITY, item.quality + amount);
+    }
+
+    protected final void increaseQuality(Item item) {
+        increaseQuality(item, 1);
     }
 }

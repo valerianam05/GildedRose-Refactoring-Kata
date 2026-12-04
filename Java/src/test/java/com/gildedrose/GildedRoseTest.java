@@ -22,9 +22,12 @@ class GildedRoseTest {
             "'Backstage passes to a TAFKAL80ETC concert', 0, 20, -1, 0",
             "'Backstage passes to a TAFKAL80ETC concert', 5, 49, 4, 50",
             "'Sulfuras, Hand of Ragnaros', 0, 80, 0, 80",
-            "'Sulfuras, Hand of Ragnaros', -1, 80, -1, 80"
+            "'Sulfuras, Hand of Ragnaros', -1, 80, -1, 80",
+            "'Conjured Mana Cake', 10, 10, 9, 8",
+            "'Conjured Mana Cake', 0, 10, -1, 6",
+            "'Conjured Mana Cake', 10, 1, 9, 0"
     })
-    void updateQualityMatchesCurrentBehavior(
+    void updateQualityFollowsItemRules(
             String name,
             int initialSellIn,
             int initialQuality,
